@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratiksha | Bio Page</title>
+    <style>
+        :root {
+            --bg: #f4efe7;
+            --ink: #173042;
+            --muted: #4c6574;
+            --card: rgba(255, 255, 255, 0.78);
+            --line: rgba(23, 48, 66, 0.1);
+            --accent: #f07a4a;
+            --accent-deep: #d85f30;
+            --sea: #5cb9c4;
+            --shadow: 0 24px 50px rgba(17, 35, 47, 0.14);
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(240, 122, 74, 0.24), transparent 24%),
+                radial-gradient(circle at top right, rgba(92, 185, 196, 0.28), transparent 18%),
+                linear-gradient(180deg, #f7f0e8 0%, #f0f6f8 100%);
+            padding: 32px 16px 48px;
+        }
+
+        .page {
+            width: min(1100px, 100%);
+            margin: 0 auto;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(280px, 420px);
+            gap: 28px;
+            align-items: stretch;
+            margin-bottom: 28px;
+        }
+
+        .hero-copy,
+        .photo-card,
+        .info-card,
+        .quote-card {
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-copy {
+            padding: 38px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-copy::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            right: -50px;
+            top: -50px;
+            background: rgba(92, 185, 196, 0.18);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 16px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(240, 122, 74, 0.12);
+            color: var(--accent-deep);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.7rem, 5vw, 4.5rem);
+            line-height: 0.95;
+            margin-bottom: 16px;
+            max-width: 10ch;
+        }
+
+        .hero-copy p {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--muted);
+            max-width: 58ch;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .tag {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(23, 48, 66, 0.08);
+            color: var(--ink);
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .hero-side {
+            display: grid;
+            gap: 20px;
+        }
+
+        .photo-card {
+            overflow: hidden;
+            min-height: 430px;
+            position: relative;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 24px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(12, 24, 35, 0.78));
+            color: #fff;
+        }
+
+        .photo-overlay strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .info-card,
+        .quote-card {
+            padding: 24px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            font-weight: 800;
+        }
+
+        .info-card p,
+        .quote-card p {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        ul,
+        ol {
+            padding-left: 18px;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        li + li {
+            margin-top: 4px;
+        }
+
+        .quote-card {
+            background:
+                linear-gradient(135deg, rgba(240, 122, 74, 0.12), rgba(92, 185, 196, 0.12)),
+                var(--card);
+        }
+
+        .quote-mark {
+            font-size: 3rem;
+            line-height: 1;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .contact-card {
+            margin-top: 24px;
+            padding: 28px 32px;
+            border-radius: calc(var(--radius) + 4px);
+            background:
+                linear-gradient(90deg, rgba(240, 122, 74, 0.15), rgba(92, 185, 196, 0.12)),
+                rgba(255, 255, 255, 0.82);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card h2 {
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .contact-pill {
+            padding: 14px 18px;
+            border-radius: 999px;
+            background: var(--ink);
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        @media (max-width: 920px) {
+            .hero,
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-card {
+                min-height: 340px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Personal Profile</span>
+                <h1>Pratiksha D. Naik</h1>
+                <p>
+                    I am a Karavali girl, a true beach person, and a Computer Science engineering student who enjoys
+                    mixing creativity with technology. I love building things, learning new ideas, and bringing a calm,
+                    artistic energy into everything I do.
+                </p>
+                <div class="hero-tags">
+                    <span class="tag">BE in CS</span>
+                    <span class="tag">Beach Soul</span>
+                    <span class="tag">Creative Learner</span>
+                </div>
+            </div>
+
+            <div class="hero-side">
+                <div class="photo-card">
+                    <img src="beach1.jpg" alt="Beach view">
+                    <div class="photo-overlay">
+                        <strong>Inspired by the coast</strong>
+                        <span>Nature, rhythm and curiosity shape my personality.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid">
+            <article class="info-card">
+                <h2 class="section-title">About Me</h2>
+                <p>
+                    I enjoy balancing academics with creativity. Whether I am reading, dancing or designing,
+                    I like experiences that help me grow and express myself in different ways.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <h2 class="section-title">Hobbies</h2>
+                <ul>
+                    <li>Reading books</li>
+                    <li>Bharatanatyam</li>
+                    <li>Mandala art</li>
+                </ul>
+            </article>
+
+            <article class="info-card">
+                <h2 class="section-title">Favorite Songs and Movies</h2>
+                <ol>
+                    <li>Naa Ninage Nee Nanage</li>
+                    <li>Geleyane</li>
+                    <li>Ranna</li>
+                    <li>Su From So</li>
+                </ol>
+            </article>
+        </section>
+
+        <section class="grid" style="margin-top: 20px;">
+            <article class="quote-card">
+                <div class="quote-mark">"</div>
+                <p>
+                    I like creating a life that feels thoughtful, artistic and full of steady progress.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <h2 class="section-title">My Vibe</h2>
+                <p>
+                    Calm like the sea, focused in study, and always ready to explore something beautiful or meaningful.
+                </p>
+            </article>
+
+            <article class="info-card">
+                <h2 class="section-title">What I Am Building</h2>
+                <p>
+                    Skills in coding, design sense, confidence in expression, and a future where creativity and technology work together.
+                </p>
+            </article>
+        </section>
+
+        <section class="contact-card">
+            <div>
+                <h2>Contact</h2>
+                <p>
+                    If you want to connect, collaborate or just say hello, you can reach me here.
+                </p>
+            </div>
+            <div class="contact-pill">7349697667</div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="brand" id="brand">NETFLIX</a>
+                <div class="nav-actions">
+                    <select class="language-select" id="languageSelect" aria-label="Select language"></select>
+                    <button class="btn btn-secondary" type="button" id="signInButton">Sign In</button>
+                </div>
+            </nav>
+
+            <div class="hero-content">
+                <section class="hero-copy reveal">
+                    <p class="eyebrow" id="heroEyebrow">Unlimited entertainment</p>
+                    <h1 id="heroTitle">Loading your next binge...</h1>
+                    <p class="hero-description" id="heroDescription">
+                        Building a streaming experience with Flask, HTML, CSS and JavaScript.
+                    </p>
+                    <div class="price-row">
+                        <span class="price" id="heroPrice">Plans start soon</span>
+                        <span class="member-count" id="memberCount">Live backend sync</span>
+                    </div>
+
+                    <form class="signup-form" id="signupForm">
+                        <input
+                            class="email-input"
+                            id="emailInput"
+                            type="email"
+                            name="email"
+                            placeholder="Email address"
+                            autocomplete="email"
+                            required
+                        >
+                        <select class="plan-select" id="planSelect" name="plan" aria-label="Select plan"></select>
+                        <button class="btn btn-primary" type="submit" id="signupButton">Get Started</button>
+                    </form>
+
+                    <p class="status-message" id="statusMessage" aria-live="polite"></p>
+
+                    <div class="hero-actions">
+                        <button class="btn btn-ghost" type="button" id="browseButton">Browse titles</button>
+                        <button class="btn btn-ghost" type="button" id="faqButton">View FAQ</button>
+                    </div>
+                </section>
+
+                <aside class="hero-panel reveal">
+                    <div class="panel-screen">
+                        <div class="screen-tags" id="heroTags"></div>
+
+                        <div class="featured-card">
+                            <div class="featured-topline" id="featuredBadge">Featured original</div>
+                            <h2 id="featuredTitle">Loading highlight...</h2>
+                            <p id="featuredDescription"></p>
+                            <div class="progress" aria-label="Watch progress">
+                                <span id="featuredProgress"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats" id="statsGrid"></div>
+                </aside>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" id="trendingSection">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <p class="eyebrow">Popular on the service</p>
+                        <h2 id="trendingHeading">Trending now</h2>
+                    </div>
+                    <p id="trendingDescription">
+                        The frontend loads these cards from JSON served by Flask.
+                    </p>
+                </div>
+
+                <div class="poster-row" id="trendingGrid"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <p class="eyebrow">Why this clone feels real</p>
+                        <h2 id="featuresHeading">More reasons to join</h2>
+                    </div>
+                    <p id="featuresDescription"></p>
+                </div>
+
+                <div class="features-grid" id="featuresGrid"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container split-section">
+                <section class="copy-block reveal">
+                    <p class="eyebrow">Watch across devices</p>
+                    <h2 id="devicesHeading">Watch anywhere. Continue anytime.</h2>
+                    <p id="devicesDescription"></p>
+                    <div class="device-list" id="devicesList"></div>
+                </section>
+
+                <aside class="preview-card reveal">
+                    <div class="preview-screen">
+                        <div class="preview-topbar">
+                            <span id="previewTopline">Now playing</span>
+                            <span id="previewEpisode">Season 1 Episode 1</span>
+                        </div>
+                        <div>
+                            <h3 class="preview-title" id="previewTitle">Loading preview...</h3>
+                            <p class="preview-description" id="previewDescription"></p>
+                            <div class="mini-grid" id="previewGrid"></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section" id="faqSection">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <p class="eyebrow">Questions answered</p>
+                        <h2 id="faqHeading">Frequently asked questions</h2>
+                    </div>
+                    <p id="faqDescription"></p>
+                </div>
+
+                <div class="faq" id="faqList"></div>
+
+                <div class="cta-banner reveal">
+                    <div>
+                        <h3 id="ctaHeading">Ready for your next upgrade?</h3>
+                        <p id="ctaDescription"></p>
+                    </div>
+                    <button class="btn btn-primary" type="button" id="joinNowButton">Join Now</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p id="footerPhone">Questions? Call support.</p>
+            <div class="footer-grid" id="footerLinks"></div>
+            <p class="footer-note">Built with Flask backend routes, JSON content APIs and a JavaScript-powered frontend.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

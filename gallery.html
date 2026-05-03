@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Gallery</title>
+    <style>
+        :root {
+            --bg: #f7f1ea;
+            --ink: #1a2d3a;
+            --muted: #5e7381;
+            --line: rgba(26, 45, 58, 0.12);
+            --card: rgba(255, 255, 255, 0.76);
+            --accent: #ef7b45;
+            --sea: #4bb7c3;
+            --gold: #d9a43d;
+            --shadow: 0 24px 48px rgba(19, 36, 47, 0.14);
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(239, 123, 69, 0.22), transparent 24%),
+                radial-gradient(circle at top right, rgba(75, 183, 195, 0.2), transparent 18%),
+                linear-gradient(180deg, #f9f2e9 0%, #eef6f7 100%);
+            padding: 28px 16px 48px;
+        }
+
+        .page {
+            width: min(1160px, 100%);
+            margin: 0 auto;
+        }
+
+        .hero {
+            margin-bottom: 28px;
+            padding: 38px;
+            border-radius: 32px;
+            background:
+                linear-gradient(140deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.58)),
+                rgba(255, 255, 255, 0.68);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -40px;
+            top: -40px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(75, 183, 195, 0.16);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 16px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(239, 123, 69, 0.12);
+            color: #c85c2a;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.8rem, 5vw, 4.8rem);
+            line-height: 0.95;
+            max-width: 9ch;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            max-width: 60ch;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .gallery-section {
+            margin-top: 24px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .section-head h2 {
+            font-size: 1.9rem;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            max-width: 44ch;
+            line-height: 1.75;
+        }
+
+        .masonry {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 18px;
+        }
+
+        .tile {
+            min-height: 220px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            background: var(--card);
+        }
+
+        .tile.large {
+            grid-column: span 7;
+            min-height: 360px;
+        }
+
+        .tile.medium {
+            grid-column: span 5;
+            min-height: 360px;
+        }
+
+        .tile.small {
+            grid-column: span 4;
+        }
+
+        .tile.wide {
+            grid-column: span 8;
+        }
+
+        .tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tile-copy {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 22px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(14, 22, 28, 0.8));
+            color: #fff;
+        }
+
+        .tile-copy span {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .tile-copy h3 {
+            font-size: 1.45rem;
+            margin-bottom: 8px;
+        }
+
+        .tile-copy p {
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.65;
+        }
+
+        .footer-note {
+            margin-top: 28px;
+            padding: 22px 24px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            line-height: 1.8;
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 920px) {
+            .section-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .tile.large,
+            .tile.medium,
+            .tile.small,
+            .tile.wide {
+                grid-column: span 12;
+                min-height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <span class="eyebrow">Memory Wall</span>
+            <h1>A gallery made with mood and color.</h1>
+            <p>
+                This version turns your simple image list into a creative visual journal. Each section feels like a small story:
+                beach calm, cloud softness, food warmth and cafe comfort.
+            </p>
+        </header>
+
+        <section class="gallery-section">
+            <div class="section-head">
+                <div>
+                    <h2>Beach</h2>
+                </div>
+                <p>Sun, shoreline and open skies. A space that feels free, fresh and full of light.</p>
+            </div>
+
+            <div class="masonry">
+                <article class="tile large">
+                    <img src="gallery-assets/beach-shore.jpg" alt="Beach scene">
+                    <div class="tile-copy">
+                        <span>Coastal Mood</span>
+                        <h3>Golden shore escape</h3>
+                        <p>A real local image that anchors the whole gallery with a relaxed, personal feel.</p>
+                    </div>
+                </article>
+
+                <article class="tile medium">
+                    <img src="gallery-assets/beach-breeze.jpg" alt="Beach waves">
+                    <div class="tile-copy">
+                        <span>Sea Breeze</span>
+                        <h3>Salt air and sunset tones</h3>
+                        <p>Even without more photos, the page keeps the beach feeling alive through color and atmosphere.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="section-head">
+                <div>
+                    <h2>Clouds</h2>
+                </div>
+                <p>Soft gradients, airy textures and calm compositions inspired by sky watching.</p>
+            </div>
+
+            <div class="masonry">
+                <article class="tile small">
+                    <img src="gallery-assets/cloud-morning.jpg" alt="Cloud inspired sky mood">
+                    <div class="tile-copy">
+                        <span>Morning Sky</span>
+                        <h3>Light before noon</h3>
+                        <p>Quiet blues and soft highlights create an open, floating feeling.</p>
+                    </div>
+                </article>
+
+                <article class="tile small">
+                    <img src="gallery-assets/cloud-drift.jpg" alt="Soft sky view">
+                    <div class="tile-copy">
+                        <span>Drift</span>
+                        <h3>Cloud layers</h3>
+                        <p>A dreamy tile that adds softness between the stronger sections.</p>
+                    </div>
+                </article>
+
+                <article class="tile small">
+                    <img src="gallery-assets/cloud-stillness.jpg" alt="Pastel horizon">
+                    <div class="tile-copy">
+                        <span>Stillness</span>
+                        <h3>Pastel horizon</h3>
+                        <p>The gallery becomes more expressive by treating each card like a mood board.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="section-head">
+                <div>
+                    <h2>Foods</h2>
+                </div>
+                <p>Warm colors, rich textures and a cozy visual style that feels inviting and playful.</p>
+            </div>
+
+            <div class="masonry">
+                <article class="tile medium">
+                    <img src="gallery-assets/food-cake-main.jpg" alt="Cake">
+                    <div class="tile-copy">
+                        <span>Sweet Corner</span>
+                        <h3>Celebration slices</h3>
+                        <p>Your local cake image gives this section a real centerpiece and makes the gallery feel grounded.</p>
+                    </div>
+                </article>
+
+                <article class="tile large">
+                    <img src="gallery-assets/food-flavor.jpg" alt="Warm food style image">
+                    <div class="tile-copy">
+                        <span>Flavor Story</span>
+                        <h3>Comfort food palette</h3>
+                        <p>Amber, caramel and spice-inspired tones bring warmth even where there are no photo files yet.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <div class="section-head">
+                <div>
+                    <h2>Cafes</h2>
+                </div>
+                <p>Quiet corners, coffee colors and a soft evening atmosphere to close the page.</p>
+            </div>
+
+            <div class="masonry">
+                <article class="tile small">
+                    <img src="gallery-assets/cafe-corner.jpg" alt="Cafe inspired scene">
+                    <div class="tile-copy">
+                        <span>Corner Table</span>
+                        <h3>Warm light</h3>
+                        <p>A cozy tile inspired by wood textures and cafe interiors.</p>
+                    </div>
+                </article>
+
+                <article class="tile wide">
+                    <img src="gallery-assets/cafe-slow.jpg" alt="Coffee mood and conversations">
+                    <div class="tile-copy">
+                        <span>Slow Evenings</span>
+                        <h3>Conversations over coffee</h3>
+                        <p>This wider card gives the section a cinematic ending and makes the layout feel more designed than a basic image list.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <div class="footer-note">
+            This gallery now works as a creative single-page design. If you add more local images later, I can turn these gradient cards into a full photo grid with hover effects and lightbox popups.
+        </div>
+    </div>
+</body>
+</html>

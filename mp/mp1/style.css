@@ -1,0 +1,39 @@
+header{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-style:italic;
+    text-align: center;
+    color: rgb(76, 32, 165);
+}
+
+.cards-section {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.card {
+    display:flex: 1;
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+.card p {
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #411d41;
+}
+
+.amount {
+    font-size: 22px;
+    font-weight: bold;
+    color: #00ffff;
+}

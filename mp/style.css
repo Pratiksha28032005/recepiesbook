@@ -1,0 +1,146 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY BACKGROUND */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    padding: 40px;
+    color: white;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 34px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #b0c4de;
+    font-size: 14px;
+}
+
+/* ================= SUMMARY CARDS ================= */
+
+.cards-section {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* Glassmorphism Card */
+.card {
+    flex: 1;
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #cfd8dc;
+}
+
+.amount {
+    font-size: 22px;
+    font-weight: bold;
+    color: #00ffff;
+}
+
+/* ================= CATEGORIES ================= */
+
+.categories-section {
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.categories-section h2 {
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.category {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 15px;
+}
+
+.category:last-child {
+    border-bottom: none;
+}
+
+.category span:last-child {
+    color: #00ffff;
+    font-weight: 600;
+}
+
+/* ================= TRANSACTIONS ================= */
+
+.transactions-section {
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.transactions-section h2 {
+    margin-bottom: 20px;
+}
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s ease;
+}
+
+.transaction:last-child {
+    border-bottom: none;
+}
+
+.transaction:hover {
+    transform: translateX(6px);
+}
+
+.transaction h4 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.transaction p {
+    font-size: 12px;
+    color: #b0c4de;
+}
+
+.transaction .amount {
+    color: #ff6b6b;
+}

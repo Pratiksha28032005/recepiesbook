@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "title": "Netflix Clone | Flask Streaming Demo"
+  },
+  "brand": "NETFLIX",
+  "languages": [
+    "English",
+    "Hindi",
+    "Kannada",
+    "Tamil",
+    "Telugu"
+  ],
+  "plans": [
+    {
+      "name": "Mobile",
+      "price": "INR 149/mo"
+    },
+    {
+      "name": "Standard",
+      "price": "INR 499/mo"
+    },
+    {
+      "name": "Premium",
+      "price": "INR 649/mo"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Unlimited entertainment",
+    "title": "Stream movies, series and originals with a real backend.",
+    "description": "This Netflix-inspired clone is now powered by Flask routes, JSON APIs and a JavaScript frontend that loads content dynamically and saves signups.",
+    "price_note": "Plans start at INR 149 per month.",
+    "tags": [
+      "Top 10 in India",
+      "4K + HDR",
+      "New episodes weekly"
+    ]
+  },
+  "featured": {
+    "badge": "Featured original",
+    "title": "Red Horizon",
+    "description": "A pulse-racing drama about ambition, surveillance and a city where every secret becomes public by sunrise.",
+    "progress": 62
+  },
+  "stats": [
+    {
+      "value": "700+",
+      "label": "titles added this year"
+    },
+    {
+      "value": "30+",
+      "label": "supported languages"
+    },
+    {
+      "value": "Any Device",
+      "label": "phone, TV, tablet and laptop ready"
+    }
+  ],
+  "trending": {
+    "heading": "Trending now",
+    "description": "These cards are rendered from JSON so you can keep changing the catalog without touching the HTML structure.",
+    "items": [
+      {
+        "label": "Series",
+        "title": "Shadow City",
+        "description": "An undercover journalist slips into a dangerous network where every secret has a price.",
+        "background": "linear-gradient(180deg, #5e0911 0%, #190507 100%)"
+      },
+      {
+        "label": "Action",
+        "title": "Final Orbit",
+        "description": "A fearless pilot and a rogue crew race to stop a weapon before it reaches Earth.",
+        "background": "linear-gradient(180deg, #1b3f73 0%, #090f1a 100%)"
+      },
+      {
+        "label": "Original",
+        "title": "Glass Maze",
+        "description": "Brilliant contestants enter a mind game where one wrong choice changes everything.",
+        "background": "linear-gradient(180deg, #3d1f6f 0%, #110816 100%)"
+      },
+      {
+        "label": "Drama",
+        "title": "Golden Hour",
+        "description": "Three families, one empire and a single summer that rewrites all of their futures.",
+        "background": "linear-gradient(180deg, #745408 0%, #181103 100%)"
+      }
+    ]
+  },
+  "features_section": {
+    "heading": "More reasons to join",
+    "description": "The layout keeps the Netflix-style storytelling, but now the content is driven by backend JSON and the CTA submits to Flask.",
+    "items": [
+      {
+        "icon": "TV",
+        "title": "Watch on your TV",
+        "description": "Enjoy a polished home-screen experience on smart TVs, streaming sticks and game consoles."
+      },
+      {
+        "icon": "DL",
+        "title": "Download to watch offline",
+        "description": "Save favorites for flights, commutes or low-network moments and continue whenever you want."
+      },
+      {
+        "icon": "KIDS",
+        "title": "Profiles for every mood",
+        "description": "Create spaces for kids, thrill seekers, comedy nights and shared family viewing."
+      },
+      {
+        "icon": "4K",
+        "title": "Premium picture quality",
+        "description": "Stream in HD or Ultra HD with a dark cinematic interface built to spotlight content."
+      }
+    ]
+  },
+  "devices_section": {
+    "heading": "Watch anywhere. Continue anytime.",
+    "description": "The app keeps the premium hero design while using reusable sections that can be edited from JSON and served by Flask.",
+    "items": [
+      {
+        "icon": "TV",
+        "title": "Smart TVs",
+        "description": "Big-screen viewing with a bold, immersive hero style."
+      },
+      {
+        "icon": "TAB",
+        "title": "Tablets and phones",
+        "description": "Responsive cards stack neatly and the signup flow still talks to the same backend."
+      },
+      {
+        "icon": "PC",
+        "title": "Laptops and desktops",
+        "description": "Wide layouts, roomy spacing and clear calls to action for a premium landing page feel."
+      }
+    ]
+  },
+  "preview": {
+    "topline": "Now playing",
+    "episode": "Season 2 Episode 5",
+    "title": "Night Signal",
+    "description": "A rich preview panel completes the streaming-app feel while staying fully self-contained in HTML, CSS and JavaScript.",
+    "cards": [
+      {
+        "background": "linear-gradient(180deg, rgba(229, 9, 20, 0.55), rgba(13, 13, 18, 0.95))"
+      },
+      {
+        "background": "linear-gradient(180deg, rgba(77, 158, 255, 0.6), rgba(10, 13, 20, 0.95))"
+      },
+      {
+        "background": "linear-gradient(180deg, rgba(255, 186, 66, 0.6), rgba(18, 13, 8, 0.95))"
+      }
+    ]
+  },
+  "faq_section": {
+    "heading": "Frequently asked questions",
+    "description": "The FAQ section is frontend-rendered from JSON and can grow without changing the page layout.",
+    "items": [
+      {
+        "question": "What makes this a working full-stack page?",
+        "answer": "The backend serves the HTML template, provides a JSON content API and accepts signup requests that are saved to a JSON file."
+      },
+      {
+        "question": "Does the email form really work?",
+        "answer": "Yes. It posts to a Flask endpoint, validates the email, prevents duplicates and stores successful signups in subscribers.json."
+      },
+      {
+        "question": "Can I change the movies and text later?",
+        "answer": "Yes. Edit content.json and refresh the page. The frontend fetches that data when the page loads."
+      },
+      {
+        "question": "Can this grow into a bigger project?",
+        "answer": "Absolutely. The current structure is ready for adding login routes, a browse page, a database or user accounts later."
+      }
+    ],
+    "cta": {
+      "heading": "Ready for the next upgrade?",
+      "description": "From here we can add real authentication, a movie browser, thumbnails, a database or admin editing."
+    }
+  },
+  "footer": {
+    "phone": "Questions? Call 000-800-919-1743",
+    "links": [
+      {
+        "label": "FAQ",
+        "href": "#faqSection"
+      },
+      {
+        "label": "Help Center",
+        "href": "#"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "#"
+      },
+      {
+        "label": "Privacy",
+        "href": "#"
+      },
+      {
+        "label": "Media Center",
+        "href": "#"
+      },
+      {
+        "label": "Investor Relations",
+        "href": "#"
+      },
+      {
+        "label": "Jobs",
+        "href": "#"
+      },
+      {
+        "label": "Cookie Preferences",
+        "href": "#"
+      }
+    ]
+  },
+  "member_count": 0
+}
